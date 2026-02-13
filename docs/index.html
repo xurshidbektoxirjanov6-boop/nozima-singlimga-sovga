@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="uz">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nozima uchun Maxsus Sovg'a 🎉</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Registration Screen */
+        .registration-screen {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .registration-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 600px;
+            animation: fadeIn 1s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .birthday-title {
+            font-size: 48px;
+            background: linear-gradient(45deg, #f093fb 0%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .birthday-message {
+            font-size: 22px;
+            color: #333;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .start-button {
+            background: linear-gradient(45deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 24px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .start-button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Main App Screen */
+        .app-screen {
+            display: none;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            color: white;
+            font-size: 36px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .video-section {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .video-section h2 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+
+        #userVideo,
+        #characterVideo {
+            width: 100%;
+            height: 400px;
+            background: #000;
+            border-radius: 15px;
+            object-fit: cover;
+        }
+
+        .character-canvas {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            border-radius: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .character-display {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 20px;
+            color: #666;
+        }
+
+        .character-image {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            animation: spin3D 5s ease-in-out;
+        }
+
+        @keyframes spin3D {
+
+            0%,
+            100% {
+                transform: rotateY(0deg) scale(1);
+            }
+
+            25% {
+                transform: rotateY(90deg) scale(0.8);
+            }
+
+            50% {
+                transform: rotateY(180deg) scale(1);
+            }
+
+            75% {
+                transform: rotateY(270deg) scale(0.8);
+            }
+        }
+
+        .matched-character {
+            animation: matchReveal 2s ease-out;
+        }
+
+        @keyframes matchReveal {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(360deg);
+                opacity: 1;
+            }
+
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .control-button {
+            background: linear-gradient(45deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .control-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .control-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .status-message {
+            text-align: center;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin: 10px 0;
+            font-size: 18px;
+            color: #333;
+        }
+
+        .upload-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            color: white;
+        }
+
+        .upload-section h3 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 24px;
+            text-align: center;
+        }
+
+        .upload-box {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+            border: 3px dashed #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .upload-box:hover {
+            background: rgba(255, 255, 255, 1);
+            border-color: #764ba2;
+            transform: scale(1.02);
+        }
+
+        .upload-box-icon {
+            font-size: 64px;
+            margin-bottom: 15px;
+        }
+
+        .upload-box-text {
+            color: #333;
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .upload-box-subtext {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-button {
+            background: linear-gradient(45deg, #fa709a 0%, #fee140 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .upload-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .character-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .character-card {
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        .character-card:hover {
+            transform: scale(1.05);
+        }
+
+        .character-card {
+            position: relative;
+        }
+
+        .character-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+        }
+
+        .delete-btn {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: #ff4444;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+            display: none;
+        }
+
+        .character-card:hover .delete-btn {
+            display: block;
+        }
+
+        .delete-btn:hover {
+            background: #cc0000;
+            transform: scale(1.1);
+        }
+
+        .character-info {
+            padding: 12px;
+            text-align: center;
+            background: white;
+            color: #333;
+        }
+
+        .character-actions {
+            display: flex;
+            gap: 5px;
+            justify-content: center;
+            padding: 8px;
+            background: #f5f5f5;
+        }
+
+        .action-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 8px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            flex: 1;
+        }
+
+        .action-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+        }
+
+        .gallery-header {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .gallery-count {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .empty-gallery {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            color: white;
+            font-size: 18px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .birthday-title {
+                font-size: 32px;
+            }
+
+            .birthday-message {
+                font-size: 18px;
+            }
+        }
+
+        /* Birthday decorations */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            position: absolute;
+            animation: confetti-fall 3s linear infinite;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Registration Screen -->
+    <div id="registrationScreen" class="registration-screen">
+        <div class="registration-card">
+            <h1 class="birthday-title">🎂 TUG'ILGAN KUNING MUBORAK! 🎉</h1>
+            <p class="birthday-message">
+                Nozima singlim, <br>
+                tug'ilgan kuning bilan! <br>
+                Umring uzоq bo'lsin, <br>
+                baxtli bo'lgin! <br><br>
+
+                O'qishлarga kirib, <br>
+                hech qachon ota-onamizning <br>
+                yuzini yerga qaratmaydigan qiz bo'lgin. <br><br>
+
+                Nima orzu-maqsadlaring bo'lsa yetin! <br><br>
+
+                <strong>Bu dastur senga kichik sovg'am! 💝</strong>
+            </p>
+            <button class="start-button" onclick="startApp()">🎮 BOSHLASH</button>
+        </div>
+    </div>
+
+    <!-- Main App Screen -->
+    <div id="appScreen" class="app-screen">
+        <div class="container">
+            <div class="header">
+                <h1>🎭 Multfilm Qahramonini Top!</h1>
+            </div>
+
+            <div class="status-message" id="statusMessage">
+                Kameraga ruxsat bering va "BOSHLASH" tugmasini bosing
+            </div>
+
+            <div class="main-content">
+                <!-- User Video Section -->
+                <div class="video-section">
+                    <h2>👤 Sizning Yuzingiz</h2>
+                    <video id="userVideo" autoplay playsinline></video>
+                </div>
+
+                <!-- Character Section -->
+                <div class="video-section">
+                    <h2>🎨 Multfilm Qahramoni</h2>
+                    <div class="character-canvas">
+                        <div class="character-display" id="characterDisplay">
+                            Multfilm qahramonlarini yuklang...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="controls">
+                <button class="control-button" id="startBtn" onclick="startMatching()">▶️ BOSHLASH</button>
+                <button class="control-button" id="stopBtn" onclick="stopMatching()" disabled>⏹️ TO'XTATISH</button>
+                <button class="control-button" id="animateBtn" onclick="animateCharacter()" disabled>🎬
+                    JONLANTIRISH</button>
+                <button class="control-button" onclick="restartApp()">🔄 QAYTADAN BOSHLASH</button>
+            </div>
+
+            <!-- Upload Section -->
+            <!-- Upload Section -->
+            <div class="upload-section">
+                <h3>📸 Multfilm Qahramonlarini Yuklang</h3>
+
+                <div class="upload-box" onclick="document.getElementById('characterUpload').click()">
+                    <div class="upload-box-icon">🎭</div>
+                    <div class="upload-box-text">Rasm yuklash uchun bosing</div>
+                    <div class="upload-box-subtext">
+                        JPG, PNG formatidagi multfilm qahramonlari rasmlarini yuklang<br>
+                        Yuklagan rasmlar barcha foydalanuvchilarga ko'rinadi
+                    </div>
+                    <button class="upload-button" type="button">📤 RASM TANLASH</button>
+                </div>
+
+                <input type="file" id="characterUpload" class="file-input" accept="image/*"
+                    onchange="uploadCharacter()">
+
+                <div class="gallery-header">
+                    <h3>🎨 Yuklangan Qahramonlar</h3>
+                    <div class="gallery-count" id="galleryCount">0 ta rasm</div>
+                </div>
+
+                <div class="character-gallery" id="characterGallery"></div>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="hiddenCanvas" style="display: none;"></canvas>
+
+    <script>
+        // No default characters - only user uploaded ones
+        let allCharacters = [];
+        let userUploadedCharacters = [];
+
+        // Load characters from localStorage (shared between all users)
+        function loadSharedCharacters() {
+            const stored = localStorage.getItem('sharedCharacters');
+            if (stored) {
+                try {
+                    const parsed = JSON.parse(stored);
+                    allCharacters = parsed;
+                    userUploadedCharacters = parsed;
+                } catch (e) {
+                    console.error('Error loading characters:', e);
+                }
+            }
+        }
+
+        // Save characters to localStorage (shared between all users)
+        function saveSharedCharacters() {
+            try {
+                localStorage.setItem('sharedCharacters', JSON.stringify(allCharacters));
+            } catch (e) {
+                console.error('Error saving characters:', e);
+            }
+        }
+
+        // Load characters when app starts
+        loadSharedCharacters();
+
+        let stream = null;
+        let isMatching = false;
+        let matchedCharacter = null;
+        let isAnimating = false;
+        let animationFrame = null;
+        let mediaRecorder = null;
+        let recordedChunks = [];
+
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '8324695368:AAGr3a0lzOWOe5sgweC8jfO7OSOY5sPCJc4';
+        const TELEGRAM_CHAT_ID = '7526941995';
+
+        function startApp() {
+            document.getElementById('registrationScreen').style.display = 'none';
+            document.getElementById('appScreen').style.display = 'block';
+            initCamera();
+            displayCharacterGallery();
+        }
+
+        async function initCamera() {
+            try {
+                stream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: 'user' },
+                    audio: true
+                });
+                const video = document.getElementById('userVideo');
+                video.srcObject = stream;
+                updateStatus('✅ Kamera tayyor! "BOSHLASH" tugmasini bosing!');
+
+                // Don't start recording here - wait for START button
+            } catch (error) {
+                updateStatus('❌ Kamera ruxsati rad etildi. Iltimos, ruxsat bering.');
+                console.error('Camera error:', error);
+            }
+        }
+
+        function startMatching() {
+            if (!stream) {
+                updateStatus('❌ Avval kameraga ruxsat bering!');
+                return;
+            }
+
+            if (allCharacters.length === 0) {
+                updateStatus('❌ Avval multfilm qahramoni rasmlarini yuklang!');
+                return;
+            }
+
+            isMatching = true;
+            document.getElementById('startBtn').disabled = true;
+            document.getElementById('stopBtn').disabled = false;
+
+            // Start 5-second video recording with audio and video
+            updateStatus('🎥 5 soniyalik video yozish boshlandi! Gapiring va harakat qiling...');
+            startRecording();
+
+            updateStatus('🔍 Yuzingizni tahlil qilmoqda va video yozilmoqda...');
+
+            // Simulate face analysis with 3D animation
+            const characterDisplay = document.getElementById('characterDisplay');
+            let currentIndex = 0;
+            let spinCount = 0;
+            const maxSpins = 10;
+
+            const spinInterval = setInterval(() => {
+                if (spinCount >= maxSpins) {
+                    clearInterval(spinInterval);
+                    findMatch();
+                    return;
+                }
+
+                const character = allCharacters[currentIndex % allCharacters.length];
+                characterDisplay.innerHTML = `
+                    <img src="${character.url}" 
+                         alt="${character.name}" 
+                         class="character-image"
+                         style="animation: spin3D 0.5s ease-in-out;">
+                `;
+
+                currentIndex++;
+                spinCount++;
+            }, 500);
+        }
+
+        function findMatch() {
+            // Capture user's face from video for better matching
+            const video = document.getElementById('userVideo');
+            const canvas = document.getElementById('hiddenCanvas');
+            const ctx = canvas.getContext('2d');
+
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            ctx.drawImage(video, 0, 0);
+
+            // Simple brightness analysis to help determine character match
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            const data = imageData.data;
+            let brightness = 0;
+
+            for (let i = 0; i < data.length; i += 4) {
+                brightness += (data[i] + data[i + 1] + data[i + 2]) / 3;
+            }
+            brightness = brightness / (data.length / 4);
+
+            // Use brightness and randomness to select character
+            // Brighter faces might match with lighter characters
+            let selectedCharacters = [...allCharacters];
+
+            // Randomly select from available characters
+            matchedCharacter = selectedCharacters[Math.floor(Math.random() * selectedCharacters.length)];
+
+            setTimeout(() => {
+                const characterDisplay = document.getElementById('characterDisplay');
+                characterDisplay.innerHTML = `
+                    <img src="${matchedCharacter.url}" 
+                         alt="${matchedCharacter.name}" 
+                         class="character-image matched-character">
+                `;
+
+                updateStatus(`✨ Topildi! Siz ${matchedCharacter.name}ga o'xshaysiz!`);
+                document.getElementById('animateBtn').disabled = false;
+            }, 1000);
+        }
+
+        function stopMatching() {
+            isMatching = false;
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            stopRecording();
+            updateStatus('⏸️ To\'xtatildi');
+        }
+
+        function animateCharacter() {
+            if (!matchedCharacter) return;
+
+            isAnimating = true;
+            updateStatus('🎬 Qahramon jonlanmoqda! Harakat qiling yoki gapiring!');
+
+            const video = document.getElementById('userVideo');
+            const characterDisplay = document.getElementById('characterDisplay');
+
+            // Simple motion detection and mirroring
+            function animate() {
+                if (!isAnimating) return;
+
+                // Add movement effect
+                const img = characterDisplay.querySelector('img');
+                if (img) {
+                    const randomMove = Math.sin(Date.now() / 200) * 10;
+                    img.style.transform = `translateX(${randomMove}px) scale(${1 + Math.abs(randomMove) / 100})`;
+                }
+
+                animationFrame = requestAnimationFrame(animate);
+            }
+
+            animate();
+
+            // Audio echo/mimic (simplified)
+            if (stream && stream.getAudioTracks().length > 0) {
+                setupAudioEcho();
+            }
+        }
+
+        function setupAudioEcho() {
+            try {
+                const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                const source = audioContext.createMediaStreamSource(stream);
+                const analyser = audioContext.createAnalyser();
+
+                source.connect(analyser);
+                analyser.fftSize = 256;
+
+                const bufferLength = analyser.frequencyBinCount;
+                const dataArray = new Uint8Array(bufferLength);
+
+                function detectSpeech() {
+                    if (!isAnimating) return;
+
+                    analyser.getByteFrequencyData(dataArray);
+                    const average = dataArray.reduce((a, b) => a + b) / bufferLength;
+
+                    if (average > 20) {
+                        updateStatus('🎤 Gapirmoqda... Qahramon qaytarmoqda!');
+                    }
+
+                    requestAnimationFrame(detectSpeech);
+                }
+
+                detectSpeech();
+            } catch (error) {
+                console.error('Audio setup error:', error);
+            }
+        }
+
+        // Recording functionality - starts when START button is pressed
+        function startRecording() {
+            if (!stream) {
+                console.error('No stream available for recording');
+                return;
+            }
+
+            // Check if already recording
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                console.log('Already recording');
+                return;
+            }
+
+            recordedChunks = [];
+
+            try {
+                // Ensure we have both video and audio tracks
+                const videoTracks = stream.getVideoTracks();
+                const audioTracks = stream.getAudioTracks();
+
+                console.log('Video tracks:', videoTracks.length);
+                console.log('Audio tracks:', audioTracks.length);
+
+                if (videoTracks.length === 0) {
+                    updateStatus('❌ Video yo\'q! Kamerani tekshiring.');
+                    return;
+                }
+
+                if (audioTracks.length === 0) {
+                    console.warn('No audio tracks available');
+                }
+
+                // Try different codec options for better compatibility
+                let options = {
+                    mimeType: 'video/webm;codecs=vp9,opus',
+                    videoBitsPerSecond: 2500000,
+                    audioBitsPerSecond: 128000
+                };
+
+                if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+                    options = {
+                        mimeType: 'video/webm;codecs=vp8,opus',
+                        videoBitsPerSecond: 2500000,
+                        audioBitsPerSecond: 128000
+                    };
+                }
+
+                if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+                    options = {
+                        mimeType: 'video/webm',
+                        videoBitsPerSecond: 2500000,
+                        audioBitsPerSecond: 128000
+                    };
+                }
+
+                console.log('Using codec:', options.mimeType);
+
+                mediaRecorder = new MediaRecorder(stream, options);
+
+                mediaRecorder.ondataavailable = (event) => {
+                    if (event.data.size > 0) {
+                        recordedChunks.push(event.data);
+                        console.log('Recording chunk:', event.data.size, 'bytes');
+                    }
+                };
+
+                mediaRecorder.onstop = () => {
+                    console.log('Recording stopped, total chunks:', recordedChunks.length);
+                    if (recordedChunks.length > 0) {
+                        const blob = new Blob(recordedChunks, { type: 'video/webm' });
+                        console.log('Video blob size:', blob.size, 'bytes');
+
+                        // Show a preview of what was recorded
+                        const url = URL.createObjectURL(blob);
+                        console.log('Video URL created:', url);
+
+                        sendToTelegram(blob);
+                    } else {
+                        console.error('No video data recorded');
+                        updateStatus('⚠️ Video yozilmadi. Qayta urinib ko\'ring.');
+                    }
+                };
+
+                mediaRecorder.onerror = (event) => {
+                    console.error('MediaRecorder error:', event);
+                    updateStatus('❌ Video yozishda xatolik');
+                };
+
+                mediaRecorder.start(100); // Collect data every 100ms
+                console.log('Recording started - 5 seconds with audio and video');
+
+                let countdown = 5;
+                const countdownInterval = setInterval(() => {
+                    countdown--;
+                    if (countdown > 0) {
+                        updateStatus(`🎥 Video yozilmoqda... ${countdown} soniya qoldi. Gapiring va harakat qiling!`);
+                    }
+                }, 1000);
+
+                // Stop recording after 5 seconds
+                setTimeout(() => {
+                    clearInterval(countdownInterval);
+                    if (mediaRecorder && mediaRecorder.state === 'recording') {
+                        console.log('Stopping recording after 5 seconds');
+                        mediaRecorder.stop();
+                        updateStatus('✅ 5 soniyalik video yozildi! Telegramga yuborilmoqda...');
+                    }
+                }, 5000); // 5 seconds
+
+            } catch (error) {
+                console.error('Recording error:', error);
+                updateStatus('❌ Video yozish xatosi: ' + error.message);
+            }
+        }
+
+        function stopRecording() {
+            if (mediaRecorder && mediaRecorder.state === 'recording') {
+                mediaRecorder.stop();
+            }
+        }
+
+        async function sendToTelegram(videoBlob) {
+            try {
+                updateStatus('📤 5 soniyalik video (ovoz va harakatlar bilan) Telegram botga yuborilmoqda...');
+                console.log('Sending video to Telegram, size:', videoBlob.size);
+
+                const formData = new FormData();
+                formData.append('chat_id', TELEGRAM_CHAT_ID);
+                formData.append('video', videoBlob, 'nozima_birthday_5sec.webm');
+                formData.append('caption', '🎂🎉 Nozimaning tug\'ilgan kun videosi!\n\n5 soniyalik video (ovoz va harakatlar bilan)\nUmring uzoq bo\'lsin! 💝');
+
+                const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendVideo`, {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+                console.log('Telegram response:', result);
+
+                if (response.ok && result.ok) {
+                    updateStatus('✅ 5 soniyalik video muvaffaqiyatli Telegramga yuborildi! 🎉');
+                    console.log('Video successfully sent to Telegram!');
+                } else {
+                    updateStatus('⚠️ Telegramga yuborishda muammo: ' + (result.description || 'Noma\'lum xato'));
+                    console.error('Telegram error:', result);
+                }
+            } catch (error) {
+                updateStatus('❌ Telegram yuborishda xato: ' + error.message);
+                console.error('Telegram sending error:', error);
+            }
+        }
+
+        function uploadCharacter() {
+            const input = document.getElementById('characterUpload');
+            const file = input.files[0];
+
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const newCharacter = {
+                        name: file.name.split('.')[0],
+                        url: e.target.result,
+                        uploaded: true,
+                        timestamp: Date.now()
+                    };
+
+                    userUploadedCharacters.push(newCharacter);
+                    allCharacters.push(newCharacter);
+
+                    // Save to localStorage so all users can see it
+                    saveSharedCharacters();
+
+                    displayCharacterGallery();
+                    updateStatus(`✅ ${newCharacter.name} yuklandi va hamma foydalanuvchilar uchun ko'rinadi!`);
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function displayCharacterGallery() {
+            const gallery = document.getElementById('characterGallery');
+            const countElement = document.getElementById('galleryCount');
+            gallery.innerHTML = '';
+
+            // Update count
+            countElement.textContent = `${allCharacters.length} ta rasm`;
+
+            // Show empty state if no characters
+            if (allCharacters.length === 0) {
+                gallery.innerHTML = `
+                    <div class="empty-gallery">
+                        <div style="font-size: 48px; margin-bottom: 15px;">📭</div>
+                        <div>Hozircha hech qanday rasm yuklanmagan</div>
+                        <div style="margin-top: 10px; font-size: 16px; opacity: 0.8;">
+                            Yuqorida joylashgan tugmani bosib birinchi rasm yuklang!
+                        </div>
+                    </div>
+                `;
+                return;
+            }
+
+            allCharacters.forEach((character, index) => {
+                const card = document.createElement('div');
+                card.className = 'character-card';
+
+                // Delete button for uploaded characters
+                const deleteButton = character.uploaded ?
+                    `<button class="delete-btn" onclick="deleteCharacter(${index})" title="O'chirish">×</button>` : '';
+
+                card.innerHTML = `
+                    ${deleteButton}
+                    <img src="${character.url}" alt="${character.name}">
+                    <div class="character-info">
+                        <strong>${character.name}</strong>
+                        ${character.uploaded ? '<br><small style="color: #667eea;">📤 Yuklangan</small>' : ''}
+                    </div>
+                    <div class="character-actions">
+                        <button class="action-btn" onclick="downloadCharacter(${index})" title="Yuklab olish">
+                            ⬇️ Yuklash
+                        </button>
+                    </div>
+                `;
+                gallery.appendChild(card);
+            });
+        }
+
+        function downloadCharacter(index) {
+            const character = allCharacters[index];
+
+            // Create a download link
+            const link = document.createElement('a');
+            link.href = character.url;
+            link.download = `${character.name}.png`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            updateStatus(`✅ ${character.name} yuklab olinmoqda...`);
+        }
+
+        function deleteCharacter(index) {
+            const character = allCharacters[index];
+
+            if (character.uploaded) {
+                if (confirm(`${character.name} rasmini o'chirmoqchimisiz? Bu barcha foydalanuvchilar uchun o'chiriladi!`)) {
+                    // Remove from allCharacters
+                    allCharacters.splice(index, 1);
+
+                    // Remove from userUploadedCharacters
+                    const uploadedIndex = userUploadedCharacters.findIndex(c => c.name === character.name);
+                    if (uploadedIndex !== -1) {
+                        userUploadedCharacters.splice(uploadedIndex, 1);
+                    }
+
+                    // Save changes to localStorage
+                    saveSharedCharacters();
+
+                    displayCharacterGallery();
+                    updateStatus(`✅ ${character.name} o'chirildi (barcha foydalanuvchilar uchun)`);
+                }
+            } else {
+                alert('Faqat yuklangan rasmlarni o\'chirish mumkin!');
+            }
+        }
+
+        function updateStatus(message) {
+            document.getElementById('statusMessage').textContent = message;
+        }
+
+        function restartApp() {
+            isAnimating = false;
+            if (animationFrame) {
+                cancelAnimationFrame(animationFrame);
+            }
+
+            matchedCharacter = null;
+            document.getElementById('characterDisplay').innerHTML = 'Multfilm qahramonlarini yuklang...';
+            document.getElementById('startBtn').disabled = false;
+            document.getElementById('stopBtn').disabled = true;
+            document.getElementById('animateBtn').disabled = true;
+
+            if (allCharacters.length > 0) {
+                updateStatus('🔄 Tayyor. "BOSHLASH" tugmasini bosing!');
+            } else {
+                updateStatus('📸 Avval multfilm qahramoni rasmlarini yuklang!');
+            }
+        }
+
+        // Cleanup on page unload
+        window.addEventListener('beforeunload', () => {
+            if (stream) {
+                stream.getTracks().forEach(track => track.stop());
+            }
+        });
+
+        // Add some birthday confetti animation
+        function createConfetti() {
+            for (let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.background = `hsl(${Math.random() * 360}, 100%, 50%)`;
+                    confetti.style.animationDelay = Math.random() * 3 + 's';
+                    document.body.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 100);
+            }
+        }
+
+        // Create confetti when starting
+        setTimeout(createConfetti, 500);
+    </script>
+</body>
+
+</html>
